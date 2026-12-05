@@ -1,0 +1,1 @@
+Modularity is applied through the separation of service and storage concerns in `ProductService.java` and `repository/ProductRepository.java`, so the service depends on a storage contract rather than a concrete implementation.

@@ -1,0 +1,57 @@
+
+@startuml
+
+class Product {
+  - id : Long
+  - name : String
+  - price : double
+  + getName() : String
+  + getPrice() : double
+}
+
+class DigitalProduct {
+  - downloadUrl : String
+  - fileSizeMB : double
+  + getDownloadUrl() : String
+}
+
+class PhysicalProduct {
+  - weightKg : double
+  - dimensions : String
+  + getWeightKg() : double
+}
+
+Product <|-- DigitalProduct
+Product <|-- PhysicalProduct
+
+class ProductController {
+  - productService : ProductService
+  + getAllProducts() : List<Product>
+  + getProductById(id : Long) : Product
+}
+
+class ProductService {
+  - repository : ProductRepository
+  + getAllProducts() : List<Product>
+  + getProductById(id : Long) : Product
+  + addProduct(product : Product) : Product
+  + deleteProduct(id : Long) : void
+}
+
+interface ProductRepository {
+  + findAll() : List<Product>
+  + findById(id : Long) : Optional<Product>
+  + save(product : Product) : Product
+  + delete(id : Long) : void
+}
+
+class InMemoryProductRepository {
+  - store : Map<Long, Product>
+  - nextId : Long
+}
+
+ProductRepository <|.. InMemoryProductRepository
+ProductController ..> ProductService
+ProductService ..> ProductRepository
+
+@enduml
