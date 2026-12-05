@@ -3,7 +3,7 @@ package uk.ac.westminster.products_api;
 public class PhysicalProduct extends Product implements Discountable {
     private double weightKg;
     private String dimensions;
-    private double discountedPrice;
+    private double discountRate;
 
     // No-argument constructor
     public PhysicalProduct() {
@@ -33,13 +33,15 @@ public class PhysicalProduct extends Product implements Discountable {
 
     @Override
     public void applyDiscount(double rate) {
-        double capped = Math.min(rate, 0.20);
-        this.discountedPrice = getPrice() * (1 - capped);
+        if (rate < 0 || rate > 0.20) {
+            throw new IllegalArgumentException("Discount must be between 0 and 20%");
+        }
+        discountRate = rate;
     }
 
     @Override
     public double getDiscountedPrice() {
-        return discountedPrice;
+        return getPrice() * (1 - discountRate);
     }
 }
 

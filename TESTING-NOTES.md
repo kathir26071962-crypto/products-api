@@ -1,0 +1,3 @@
+JaCoCo reported 56.0% overall source line coverage (75/134); `ProductService` reached 100% (12/12) and `InMemoryProductRepository` reached 94.4% (17/18).
+`DigitalProductTest` checks valid and negative prices plus ordinary, boundary, and rejected discounts; `ProductServiceTest` uses a mocked repository to cover listing, lookup, saving, deletion, and name search; and repository tests check ID assignment, missing IDs, and deletion.
+Customer, Person, Address, and `HelloController` remain uncovered, while parts of `PhysicalProduct` and the product controller's listing, POST, DELETE, and search endpoints need additional tests.
