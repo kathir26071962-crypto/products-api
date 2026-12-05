@@ -33,7 +33,7 @@ class ProductController {
 class ProductService {
   - repository : ProductRepository
   + getAllProducts() : List<Product>
-  + getProductById(id : Long) : Product
+  + getProductById(id : Long) : Optional<Product>
   + addProduct(product : Product) : Product
   + deleteProduct(id : Long) : void
 }
@@ -50,8 +50,8 @@ class InMemoryProductRepository {
   - nextId : Long
 }
 
-ProductRepository <|.. InMemoryProductRepository
 ProductController ..> ProductService
 ProductService ..> ProductRepository
+ProductRepository <|.. InMemoryProductRepository
 
 @enduml

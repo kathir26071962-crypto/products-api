@@ -2,6 +2,7 @@
 package uk.ac.westminster.products_api;
 
 import org.springframework.web.bind.annotation.PathVariable;
+import java.util.Optional;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -10,6 +11,7 @@ import java.util.List;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 @RestController
+
 public class ProductController {
     private final ProductService productService;
 
@@ -24,11 +26,12 @@ public class ProductController {
 
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id) {
-        return productService.getProductById(id);
+        return productService.getProductById(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
     @PostMapping("/products")
-    public Product addProduct(@RequestBody Product product) {
+    public Product addProduct(@RequestBody DigitalProduct product) {
         return productService.addProduct(product);
     }
 
